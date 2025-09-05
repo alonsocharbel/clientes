@@ -1,0 +1,122 @@
+// Hook para manejar el sistema de IDs globales T1 con detección de duplicados
+import { useState, useCallback } from 'react';
+import { 
+  findOrCreateCustomer, 
+  getCustomerByGlobalId, 
+  getNextGlobalCustomerId,
+  duplicateDetectionExamples 
+} from '../data/mockCustomers';
+
+export const useT1CustomerIds = () => {
+  const [duplicateDetections, setDuplicateDetections] = useState([]);
+  
+  // Crear o encontrar cliente usando la lógica T1 de detección de duplicados
+  const createOrFindCustomer = useCallback((customerData, storeId = 'current_store') => {
+    const result = findOrCreateCustomer({
+      ...customerData,
+      storeId
+    });
+    
+    // Si es un duplicado detectado, registrarlo
+    if (!result.isNew) {
+      setDuplicateDetections(prev => [...prev, {
+        timestamp: new Date().toISOString(),
+        customer_id: result.customer.customerId,
+        store_id: storeId,
+        detection_method: result.detectionMethod,
+        matched_field: result.detectionMethod.replace('_match', ''),
+        existing_stores: result.customer.stores || []
+      }]);
+    }
+    
+    return result;
+  }, []);
+  
+  // Buscar cliente por ID global T1
+  const findCustomerByGlobalId = useCallback((customerId) => {
+    return getCustomerByGlobalId(customerId);
+  }, []);
+  
+  // Generar nuevo ID global T1
+  const generateNewGlobalId = useCallback(() => {
+    return getNextGlobalCustomerId();
+  }, []);
+  
+  // Validar si un email/teléfono/RFC ya existe en T1
+  const checkForDuplicates = useCallback((customerData) => {
+    const result = findOrCreateCustomer(customerData);
+    
+    if (!result.isNew) {
+      return {
+        isDuplicate: true,
+        existingCustomer: result.customer,
+        detectionMethod: result.detectionMethod,
+        message: getDuplicateMessage(result.detectionMethod, result.customer)
+      };
+    }
+    
+    return { isDuplicate: false };
+  }, []);
+  
+  // Fusionar clientes (mantener el ID más antiguo)
+  const mergeCustomers = useCallback((primaryCustomerId, secondaryCustomerId) => {
+    const primaryCustomer = findCustomerByGlobalId(primaryCustomerId);
+    const secondaryCustomer = findCustomerByGlobalId(secondaryCustomerId);
+    
+    if (!primaryCustomer || !secondaryCustomer) {
+      throw new Error('Uno de los clientes no existe');
+    }
+    
+    // En una implementación real, aquí se fusionarían los datos
+    // y se mantendría solo el primaryCustomerId
+    
+    console.log(`Fusionando cliente ${secondaryCustomerId} → ${primaryCustomerId}`);
+    
+    return {
+      success: true,
+      finalCustomerId: primaryCustomerId,
+      message: `Cliente fusionado exitosamente. ID ${primaryCustomerId} conservado.`
+    };
+  }, [findCustomerByGlobalId]);
+  
+  // Obtener estadísticas del sistema de IDs
+  const getIdSystemStats = useCallback(() => {
+    return {
+      duplicateDetections: duplicateDetections.length,
+      examples: duplicateDetectionExamples,
+      nextAvailableId: generateNewGlobalId(),
+      totalCustomers: duplicateDetectionExamples.reduce((acc, example) => 
+        acc + example.found_in_stores.length, 0
+      )
+    };
+  }, [duplicateDetections, generateNewGlobalId]);
+  
+  return {
+    createOrFindCustomer,
+    findCustomerByGlobalId,
+    generateNewGlobalId,
+    checkForDuplicates,
+    mergeCustomers,
+    getIdSystemStats,
+    duplicateDetections
+  };
+};
+
+// Función helper para generar mensajes de duplicados
+const getDuplicateMessage = (detectionMethod, existingCustomer) => {
+  switch (detectionMethod) {
+    case 'email_match':
+      return `Este email ya está registrado para el cliente ID ${existingCustomer.customerId} (${existingCustomer.name} ${existingCustomer.lastName}).`;
+    
+    case 'phone_match':
+      return `Este teléfono ya está registrado para el cliente ID ${existingCustomer.customerId} (${existingCustomer.name} ${existingCustomer.lastName}).`;
+    
+    case 'rfc_match':
+      return `Este RFC ya está registrado para el cliente ID ${existingCustomer.customerId} (${existingCustomer.name} ${existingCustomer.lastName}).`;
+    
+    default:
+      return `Cliente duplicado detectado: ID ${existingCustomer.customerId}.`;
+  }
+};
+
+export default useT1CustomerIds;

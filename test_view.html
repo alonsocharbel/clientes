@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T1 Clientes - Test de Columnas</title>
+    <style>
+        /* T1 Color System */
+        :root {
+          --t1-red: #DB3B2B;
+          --t1-gray-200: #F3F3F3;
+          --t1-text-primary: #1a1a1a;
+          --t1-text-secondary: #666666;
+          --t1-white: #ffffff;
+          --t1-gray-600: #DBDBDB;
+          --t1-gray-400: #E7E7E7;
+          --t1-gray-100: #F8F8F8;
+        }
+
+        body {
+          font-family: 'Segoe UI', sans-serif;
+          padding: 20px;
+          background-color: var(--t1-gray-100);
+          color: var(--t1-text-primary);
+        }
+
+        /* Badge styles */
+        .badge {
+          display: inline-block;
+          padding: 0.25rem 0.5rem;
+          border-radius: 0.375rem;
+          font-size: 0.75rem;
+          font-weight: 500;
+          line-height: 1.25;
+          margin: 2px;
+        }
+
+        .badge.text-xs {
+          font-size: 0.625rem;
+          padding: 0.125rem 0.375rem;
+        }
+
+        .badge-success {
+          background-color: #dcfce7;
+          color: #15803d;
+        }
+
+        .badge-neutral {
+          background-color: var(--t1-gray-200);
+          color: var(--t1-text-secondary);
+        }
+
+        /* Table styles */
+        .table-container {
+          overflow-x: auto;
+          border-radius: 0.5rem;
+          border: 1px solid var(--t1-gray-600);
+          background-color: var(--t1-white);
+          margin: 20px 0;
+        }
+
+        .table {
+          width: 100%;
+          border-collapse: collapse;
+        }
+
+        .table th {
+          padding: 0.75rem;
+          text-align: left;
+          font-weight: 600;
+          font-size: 0.875rem;
+          color: var(--t1-text-secondary);
+          background-color: var(--t1-gray-100);
+          border-bottom: 1px solid var(--t1-gray-600);
+        }
+
+        .table td {
+          padding: 0.75rem;
+          border-bottom: 1px solid var(--t1-gray-400);
+          vertical-align: top;
+        }
+
+        .table tbody tr:hover {
+          background-color: var(--t1-gray-100);
+        }
+
+        .flex-wrap {
+          display: flex;
+          flex-wrap: wrap;
+        }
+
+        .font-mono {
+          font-family: monospace;
+        }
+
+        .font-medium {
+          font-weight: 500;
+        }
+
+        .text-secondary {
+          color: var(--t1-text-secondary);
+        }
+
+        .text-primary {
+          color: var(--t1-text-primary);
+        }
+
+        .demo-card {
+          background: white;
+          padding: 20px;
+          border-radius: 8px;
+          margin: 20px 0;
+          border: 1px solid var(--t1-gray-600);
+        }
+    </style>
+</head>
+<body>
+    <h1>T1 Clientes - Prueba de Nuevas Columnas</h1>
+    
+    <div class="demo-card">
+        <h2>1. ID del Cliente como columna independiente</h2>
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Nombre del cliente</th>
+                        <th>ID del Cliente</th>
+                        <th>Nota</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="font-medium text-primary">
+                                María Elena Rodríguez López
+                            </div>
+                        </td>
+                        <td>
+                            <div class="font-mono text-secondary" style="font-size: 0.875rem;">
+                                cust_001
+                            </div>
+                        </td>
+                        <td>
+                            <div style="font-size: 0.875rem;" class="text-secondary">
+                                Cliente muy satisfecha con el servicio...
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="font-medium text-primary">
+                                Carlos Eduardo Mendoza Herrera
+                            </div>
+                        </td>
+                        <td>
+                            <div class="font-mono text-secondary" style="font-size: 0.875rem;">
+                                cust_002
+                            </div>
+                        </td>
+                        <td>
+                            <div style="font-size: 0.875rem;" class="text-secondary">
+                                Cliente empresarial con pedidos recurrentes...
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="demo-card">
+        <h2>2. Múltiples chips de suscripción</h2>
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Suscripciones de marketing</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>María Elena</td>
+                        <td>
+                            <div class="flex-wrap" style="max-width: 8rem;">
+                                <span class="badge badge-success text-xs">📧 Email</span>
+                                <span class="badge badge-success text-xs">📲 WhatsApp</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Carlos Eduardo</td>
+                        <td>
+                            <div class="flex-wrap" style="max-width: 8rem;">
+                                <span class="badge badge-success text-xs">📧 Email</span>
+                                <span class="badge badge-success text-xs">📱 SMS</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Juan Carlos</td>
+                        <td>
+                            <div class="flex-wrap" style="max-width: 8rem;">
+                                <span class="badge badge-success text-xs">📲 WhatsApp</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Roberto (sin suscripciones)</td>
+                        <td>
+                            <span class="badge badge-neutral text-xs">No suscrito</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="demo-card">
+        <h2>3. Columnas individuales de suscripción</h2>
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Email</th>
+                        <th>SMS</th>
+                        <th>WhatsApp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>María Elena</td>
+                        <td><span class="badge badge-success text-xs">📧 Suscrito</span></td>
+                        <td><span class="badge badge-neutral text-xs">📱 No suscrito</span></td>
+                        <td><span class="badge badge-success text-xs">📲 Suscrito</span></td>
+                    </tr>
+                    <tr>
+                        <td>Isabella</td>
+                        <td><span class="badge badge-success text-xs">📧 Suscrito</span></td>
+                        <td><span class="badge badge-success text-xs">📱 Suscrito</span></td>
+                        <td><span class="badge badge-success text-xs">📲 Suscrito</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <p><strong>Cambios realizados:</strong></p>
+    <ul>
+        <li>✅ ID del cliente ahora es una columna independiente con fuente monospace</li>
+        <li>✅ Columna "Suscripciones de marketing" muestra múltiples chips cuando aplica</li>
+        <li>✅ Chips más pequeños (text-xs) para mejor densidad visual</li>
+        <li>✅ Iconos emoji para identificar rápidamente el tipo de suscripción</li>
+        <li>✅ Columnas individuales disponibles como opción (Email, SMS, WhatsApp)</li>
+        <li>✅ Estado "No suscrito" cuando no hay ninguna suscripción activa</li>
+    </ul>
+</body>
+</html>
